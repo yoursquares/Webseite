@@ -166,9 +166,16 @@ td b{color:var(--ink)}
 #s-cover ~ .chrome .brand{color:var(--ink-60)}
 
 @media print{
-  body{overflow:visible}
-  .slide{display:flex!important;opacity:1!important;position:relative;page-break-after:always;height:100vh;min-height:720px}
-  .progress,.chrome,.hint{display:none}
+  @page{size:1280px 720px;margin:0}
+  html,body{height:auto;overflow:visible;background:#fff}
+  .deck{position:static;inset:auto}
+  .slide{
+    display:flex!important;opacity:1!important;animation:none!important;
+    position:relative;inset:auto;
+    width:1280px;height:720px;page-break-after:always;break-after:page;
+  }
+  .slide:last-child{page-break-after:auto}
+  .progress,.chrome,.hint{display:none!important}
 }
 </style>
 </head>
