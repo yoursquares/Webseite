@@ -1,3 +1,41 @@
+# StilMittel · Abschlusspitch (Demo Day)
+
+Eigenständige, abhängigkeitsfreie HTML-Präsentation für das Venture **StilMittel**
+(Gestaltungsservice für Gehhilfen). Folgt der ECL-Pitch-Roadmap und nutzt die CI
+der Website ([edu-stilmittel.odoo.com](https://edu-stilmittel.odoo.com/)).
+
+## Öffnen & Präsentieren
+
+**`stilmittel-pitch.html`** im Browser öffnen – keine Installation, kein Server.
+
+| Taste | Aktion |
+|---|---|
+| `←` / `→`, Leertaste | Blättern (oder links/rechts klicken) |
+| `F` | Vollbild |
+| `P` | Drucken / als PDF speichern (jede Folie = eine Seite) |
+| `Home` / `End` | Erste / letzte Folie |
+
+## Aufbau (13 Folien)
+
+Cover → One-Sentence-Pitch → Problem & Opportunity → Customer Reality (Validierung)
+→ Produkt & Wertversprechen → Demo/Prozess → Geschäftsmodell → Finanzen
+→ Operative Umsetzung (Odoo) → Wachstum & Funding → Reality Check → Vision
+→ The Ultimate Test.
+
+## CI
+
+| Farbe | Hex | Rolle |
+|---|---|---|
+| Salbei-Grün | `#A8BFA3` | Primär, Vertrauen |
+| Sanftes Korall | `#E89B7D` | Akzente, Highlights |
+| Warmes Creme | `#FFFCF9` | Hintergrund |
+| Warmes Anthrazit | `#2E292B` | Text, dunkle Folien |
+
+Schrift: **Atkinson Hyperlegible** (barrierearme Lesbarkeit) via Google Fonts,
+mit System-Fallback.
+
+---
+
 # Lead-Qualitäts-Dashboard · Sonderimmobilien Reitanlagen
 
 Ein eigenständiges, abhängigkeitsfreies Dashboard zur Bewertung der Lead-Qualität

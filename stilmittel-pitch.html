@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StilMittel · Abschlusspitch & Demo Day</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sage:#A8BFA3;        /* Salbei-Grün */
+  --coral:#E89B7D;       /* Sanftes Korall */
+  --cream:#FFFCF9;       /* Warmes Creme */
+  --ink:#2E292B;         /* Warmes Anthrazit */
+  --sage-soft:#DCE7D8;
+  --sage-deep:#7E9A78;
+  --coral-soft:#F6D9CC;
+  --ink-60:rgba(46,41,43,.62);
+  --ink-40:rgba(46,41,43,.40);
+  --line:rgba(46,41,43,.12);
+  --font:'Atkinson Hyperlegible','Segoe UI',Tahoma,Verdana,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--font);
+  background:var(--ink);
+  color:var(--ink);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  overflow:hidden;
+}
+
+/* ---------- Deck / slide framework ---------- */
+.deck{position:fixed;inset:0}
+.slide{
+  position:absolute;inset:0;
+  display:none;
+  padding:clamp(36px,6vw,96px);
+  background:var(--cream);
+  flex-direction:column;
+  justify-content:center;
+  opacity:0;
+  transition:opacity .45s ease;
+}
+.slide.active{display:flex;opacity:1;animation:fade .5s ease}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Kicker / eyebrow */
+.kicker{
+  font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  font-size:clamp(12px,1.1vw,15px);color:var(--sage-deep);
+  margin-bottom:.9rem;display:flex;align-items:center;gap:.7rem;
+}
+.kicker::before{content:"";width:34px;height:3px;background:var(--coral);border-radius:3px}
+
+h1{font-weight:700;font-size:clamp(34px,6vw,82px);line-height:1.02;letter-spacing:-.01em}
+h2{font-weight:700;font-size:clamp(28px,4.2vw,56px);line-height:1.05;letter-spacing:-.01em;margin-bottom:.4em}
+h3{font-weight:700;font-size:clamp(18px,1.7vw,24px)}
+p.lead{font-size:clamp(17px,1.7vw,24px);color:var(--ink-60);max-width:60ch;margin-top:.5em}
+
+/* ---------- Top progress + footer ---------- */
+.progress{position:fixed;top:0;left:0;height:5px;background:var(--coral);z-index:50;transition:width .4s ease}
+.chrome{
+  position:fixed;bottom:22px;left:clamp(36px,6vw,96px);right:clamp(36px,6vw,96px);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:13px;color:var(--ink-40);z-index:40;letter-spacing:.04em;
+}
+.chrome .brand{font-weight:700;color:var(--ink-60);letter-spacing:.02em}
+.dot{color:var(--coral)}
+
+/* logo wordmark */
+.logo{font-weight:700;letter-spacing:-.01em;display:inline-flex;align-items:baseline}
+.logo .a{color:var(--ink)}
+.logo .b{color:var(--sage-deep)}
+.logo .stick{color:var(--coral)}
+
+/* ---------- Cover ---------- */
+#s-cover{background:var(--ink);color:var(--cream);justify-content:space-between}
+#s-cover .top{display:flex;justify-content:space-between;align-items:flex-start}
+#s-cover .badge{
+  border:1px solid rgba(255,252,249,.25);border-radius:999px;
+  padding:.5rem 1.1rem;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage)
+}
+#s-cover h1{color:var(--cream);max-width:18ch}
+#s-cover h1 em{font-style:normal;color:var(--coral)}
+#s-cover .sub{font-size:clamp(17px,1.8vw,24px);color:rgba(255,252,249,.72);margin-top:1.4rem;max-width:52ch}
+#s-cover .meta{display:flex;gap:2.4rem;flex-wrap:wrap;font-size:14px;color:rgba(255,252,249,.6);letter-spacing:.04em}
+#s-cover .meta b{display:block;color:var(--sage);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;margin-bottom:.3rem}
+.cover-logo{font-size:clamp(40px,8vw,104px)}
+.cover-logo .a{color:var(--cream)}
+.cover-logo .b{color:var(--sage)}
+.cover-logo .stick{color:var(--coral)}
+
+/* ---------- Grids / cards ---------- */
+.grid{display:grid;gap:clamp(16px,1.8vw,28px);margin-top:clamp(20px,2.5vw,40px)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:18px;
+  padding:clamp(18px,1.8vw,28px);position:relative;
+}
+.card .num{font-weight:700;color:var(--sage);font-size:clamp(26px,2.6vw,40px);line-height:1}
+.card h3{margin:.5rem 0 .55rem}
+.card .bar{width:46px;height:4px;background:var(--coral);border-radius:4px;margin:.2rem 0 .8rem}
+.card p{font-size:clamp(14px,1.15vw,17px);color:var(--ink-60)}
+.card.sage{background:var(--sage-soft);border-color:transparent}
+.card.coral{background:var(--coral-soft);border-color:transparent}
+.tag{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-deep)}
+
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:.7rem;margin-top:.4rem}
+ul.clean li{position:relative;padding-left:1.7rem;font-size:clamp(15px,1.25vw,18px);color:var(--ink)}
+ul.clean li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--coral)}
+ul.clean li b{color:var(--ink)}
+
+/* before/after rows */
+.ba{display:grid;grid-template-columns:1fr auto 1fr;gap:1rem;align-items:center;margin:.5rem 0}
+.ba .from{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:.8rem 1rem;color:var(--ink-60);font-size:clamp(14px,1.1vw,16px)}
+.ba .to{background:var(--sage-soft);border-radius:12px;padding:.8rem 1rem;font-weight:700;font-size:clamp(14px,1.1vw,16px)}
+.ba .arrow{color:var(--coral);font-weight:700;font-size:22px}
+
+/* big stats */
+.stat{text-align:left}
+.stat .big{font-weight:700;font-size:clamp(40px,5.5vw,76px);color:var(--sage-deep);line-height:1}
+.stat .lbl{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;margin-top:.5rem}
+.stat .sub{color:var(--ink-60);font-size:clamp(13px,1.05vw,15px);margin-top:.3rem}
+
+/* split layout */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,3vw,56px);align-items:center}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+
+/* quote */
+.quote{font-size:clamp(24px,3.4vw,46px);font-weight:700;line-height:1.2;max-width:20ch}
+.quote .hl{color:var(--coral)}
+
+/* process flow */
+.flow{display:flex;flex-direction:column;gap:.65rem;counter-reset:step}
+.flow .step{display:flex;gap:1rem;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.8rem 1.1rem}
+.flow .step .n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--sage);color:var(--ink);font-weight:700;display:grid;place-items:center;font-size:15px}
+.flow .step p{font-size:clamp(14px,1.1vw,16.5px)}
+.flow .step b{color:var(--ink)}
+
+.note{font-size:13px;color:var(--ink-40);margin-top:1rem;letter-spacing:.03em}
+.pill{display:inline-block;background:var(--sage-soft);color:var(--sage-deep);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:.35rem .8rem;border-radius:999px}
+.pill.coral{background:var(--coral-soft);color:#b9603f}
+
+/* table */
+table{width:100%;border-collapse:collapse;margin-top:1rem;font-size:clamp(14px,1.15vw,17px)}
+th,td{text-align:left;padding:.7rem .9rem;border-bottom:1px solid var(--line)}
+th{color:var(--sage-deep);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)}
+
+/* timeline */
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.5vw,40px);margin-top:1.5rem}
+.tl .col{border-top:4px solid var(--sage);padding-top:1rem}
+.tl .col.next{border-top-color:var(--coral)}
+.tl .col h3{margin-bottom:.7rem}
+
+.hint{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--ink-40);z-index:41;letter-spacing:.05em}
+#s-cover ~ .chrome .brand{color:var(--ink-60)}
+
+@media print{
+  body{overflow:visible}
+  .slide{display:flex!important;opacity:1!important;position:relative;page-break-after:always;height:100vh;min-height:720px}
+  .progress,.chrome,.hint{display:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="bar"></div>
+<div class="deck" id="deck">
+
+<!-- 1 · COVER -->
+<section class="slide active" id="s-cover">
+  <div class="top">
+    <span class="badge">Entrepreneurship Challenge Lab · Demo Day</span>
+    <span class="cover-logo logo"><span class="a">Stil</span><span class="stick">|</span><span class="b">Mittel</span></span>
+  </div>
+  <div>
+    <div class="kicker" style="color:var(--coral)">Die Abschlusspräsentation</div>
+    <h1>Gehhilfen, die man <em>gerne</em> nutzt.</h1>
+    <p class="sub">Vom medizinischen Hilfsmittel zum persönlichen Lifestyle-Begleiter – ein Gestaltungsservice, der Stigma reduziert und Mobilität zurückgibt.</p>
+  </div>
+  <div class="meta">
+    <div><b>Venture</b>StilMittel</div>
+    <div><b>Markt</b>Berlin · Brandenburg</div>
+    <div><b>Modell</b>Service &amp; Zubehör</div>
+    <div><b>Dauer</b>ca. 20 Minuten</div>
+  </div>
+</section>
+
+<!-- 2 · ONE-SENTENCE PITCH -->
+<section class="slide" id="s-hook">
+  <div class="kicker">Executive Summary · Der 60-Sekunden-Anker</div>
+  <div class="split">
+    <div>
+      <h2>Der One-Sentence&nbsp;Pitch</h2>
+      <p class="quote"><span class="hl">StilMittel</span> verwandelt Rollatoren &amp; Gehhilfen in Hilfsmittel, die man trägt <span class="hl">wie man will</span> – damit Menschen wieder mobil, sichtbar und selbstbewusst am Leben teilnehmen.</p>
+    </div>
+    <div class="grid g2" style="margin-top:0">
+      <div class="card"><span class="tag">Wer</span><h3>Gestaltungs­service</h3><p>Spezialisiert auf Rollatoren, Gehhilfen &amp; passendes Zubehör.</p></div>
+      <div class="card"><span class="tag">Was</span><h3>Optik aufwerten</h3><p>Lacke, Glitzer, Vinyl &amp; Accessoires – ohne die medizinische Funktion zu verändern.</p></div>
+      <div class="card"><span class="tag">Für wen</span><h3>20–65 + Senior*innen</h3><p>Menschen, die auf eine Gehhilfe angewiesen sind, sie aber ungern nutzen.</p></div>
+      <div class="card"><span class="tag">Warum jetzt</span><h3>Abkehr vom Klinik-Look</h3><p>Demografischer Wandel trifft auf den Wunsch nach Individualität.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · PROBLEM & OPPORTUNITY -->
+<section class="slide" id="s-problem">
+  <div class="kicker">01 · Problem &amp; Opportunity</div>
+  <h2>Das Problem ist nicht die Funktion – es&nbsp;ist die Wahrnehmung.</h2>
+  <div class="grid g2">
+    <div class="card coral">
+      <span class="tag" style="color:#b9603f">⚠ The Problem</span>
+      <ul class="clean" style="margin-top:.8rem">
+        <li>Klassische Gehhilfen unterstützen funktional, werden aber als <b>stigmatisierend</b> empfunden.</li>
+        <li>Folge: Sie werden <b>nicht konsequent genutzt</b> – Mobilität, Selbstständigkeit und Teilhabe leiden.</li>
+        <li>Reale Risiken: höhere <b>Sturzgefahr</b> und soziale <b>Isolation</b>.</li>
+      </ul>
+    </div>
+    <div class="card sage">
+      <span class="tag">The Opportunity</span>
+      <ul class="clean" style="margin-top:.8rem">
+        <li>Großer, beständig wachsender Markt – getrieben vom <b>demografischen Wandel</b>.</li>
+        <li>Wettbewerb ist <b>technisch/medizinisch</b> geprägt, kaum markengetrieben – „kein Apple der Gehhilfen“.</li>
+        <li>Ästhetik &amp; Fashion bei Hilfsmitteln: <b>noch wenig etabliert, stark wachsend</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Datenquelle: Venture Cockpit – Bereich Markt &amp; Kontext</p>
+</section>
+
+<!-- 4 · CUSTOMER REALITY -->
+<section class="slide" id="s-validation">
+  <div class="kicker">02 · Customer Reality · Beweise statt Behauptungen</div>
+  <h2>Was wir lernen mussten</h2>
+  <div class="split">
+    <div style="width:100%">
+      <div class="ba"><div class="from">Annahme: Senior*innen sind unsere primäre Zielgruppe</div><div class="arrow">→</div><div class="to">Zu geringe Kaufbereitschaft – Pivot auf 20–65 Jahre</div></div>
+      <div class="ba"><div class="from">Annahme: Kund*innen wollen „bessere“ Gehhilfen</div><div class="arrow">→</div><div class="to">Sie wollen Gehhilfen, die zu ihrer Identität passen</div></div>
+      <div class="ba"><div class="from">Annahme: Design ist ein „Nice-to-have“</div><div class="arrow">→</div><div class="to">Design erhöht die tatsächliche Nutzung &amp; Akzeptanz</div></div>
+    </div>
+    <div class="card">
+      <span class="tag">Zentraler Insight</span>
+      <p class="lead" style="margin-top:.6rem;color:var(--ink)">„Die eigentliche Konkurrenz ist nicht nur ein anderer Anbieter – es sind Verdrängung, Improvisation und die <b>inkonsequente Nutzung</b> der Gehhilfe.“</p>
+      <p class="note">Per Umfragen validiert – die Anpassung der Zielgruppe war die Folge.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · PRODUKT & WERTVERSPRECHEN -->
+<section class="slide" id="s-product">
+  <div class="kicker">03 · Produkt &amp; Wertversprechen</div>
+  <h2>Vom Hilfsmittel zum Begleiter</h2>
+  <div class="grid g3">
+    <div class="card"><span class="tag">♥ Das Produkt</span><h3>Gestaltungs­service</h3><div class="bar"></div><p>Individuelle Gestaltung mit Sprühlack, Glitzer &amp; Vinyl-Aufklebern. Plus Online-Shop für funktionales &amp; dekoratives Zubehör.</p></div>
+    <div class="card"><span class="tag">★ Der Nutzen</span><h3>Emotional + praktisch</h3><div class="bar"></div><p>Entstigmatisierung &amp; Identifikation – und mehr Alltagstauglichkeit durch funktionales Zubehör.</p></div>
+    <div class="card"><span class="tag">⚑ Der Grund</span><h3>Funktion bleibt</h3><div class="bar"></div><p>Wir verändern die Optik, nie die Medizinfunktion. Ikonisches Design trifft echten Bedarf – zu kleinem Preis.</p></div>
+  </div>
+  <div class="grid g4">
+    <div class="card sage"><h3>USP</h3><p>Lifestyle-Produkt statt Medizinprodukt</p></div>
+    <div class="card sage"><h3>Design + Funktion</h3><p>Hochwertig &amp; bedürfnisorientiert</p></div>
+    <div class="card sage"><h3>Vorhandene Hilfsmittel</h3><p>Wir werten auf, was schon da ist</p></div>
+    <div class="card sage"><h3>Preis &amp; Nutzen</h3><p>Kleiner Preis, hoher Mehrwert</p></div>
+  </div>
+</section>
+
+<!-- 6 · DEMO / PROZESS -->
+<section class="slide" id="s-demo">
+  <div class="kicker">04 · Die Demo · So funktioniert StilMittel</div>
+  <h2>Zwei Wege, ein Ziel</h2>
+  <div class="grid g2">
+    <div>
+      <span class="pill">Gestaltungsservice</span>
+      <div class="flow" style="margin-top:1rem">
+        <div class="step"><span class="n">1</span><p>Kund*in <b>beauftragt</b> die individuelle Gestaltung.</p></div>
+        <div class="step"><span class="n">2</span><p>Gehhilfe wird gebracht oder <b>abgeholt</b> – Ersatzgerät inklusive.</p></div>
+        <div class="step"><span class="n">3</span><p>In <b>ca. 4 Stunden</b> gestalten wir (Lack, Glitzer, Vinyl).</p></div>
+        <div class="step"><span class="n">4</span><p>Abholung am Folgetag, Rückgabe des Ersatzgeräts, <b>Bezahlung</b>.</p></div>
+      </div>
+    </div>
+    <div>
+      <span class="pill coral">Zubehör · Online-Shop</span>
+      <div class="flow" style="margin-top:1rem">
+        <div class="step"><span class="n">1</span><p>Produkt im <b>Online-Shop</b> wählen &amp; in den Warenkorb legen.</p></div>
+        <div class="step"><span class="n">2</span><p>Standard-Checkout mit Versand- &amp; Kontaktdaten, <b>bezahlen</b>.</p></div>
+        <div class="step"><span class="n">3</span><p>Wir nehmen die Bestellung entgegen &amp; <b>verpacken</b>.</p></div>
+        <div class="step"><span class="n">4</span><p>Lieferung per <b>DHL</b> in 3–5 Werktagen.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · GESCHÄFTSMODELL -->
+<section class="slide" id="s-model">
+  <div class="kicker">05 · Geschäftsmodell · Die ökonomische Logik</div>
+  <h2>Wie StilMittel Geld verdient</h2>
+  <div class="grid g4">
+    <div class="card"><span class="tag">Einnahmelogik</span><h3>2 Ströme</h3><div class="bar"></div><p>Gestaltungs­service (einmalig/wiederholt) + Zubehörverkauf.</p></div>
+    <div class="card"><span class="tag">Preisstrategie</span><h3>Inklusiv</h3><div class="bar"></div><p>Niedriges Preisniveau, mehrere Preisstufen für unterschiedliche Budgets.</p></div>
+    <div class="card"><span class="tag">Kostentreiber</span><h3>Personal</h3><div class="bar"></div><p>Gestaltung, Logistik &amp; Qualitäts­kontrolle skalieren mit dem Volumen.</p></div>
+    <div class="card"><span class="tag">Skalierung</span><h3>Wachstums-Engines</h3><div class="bar"></div><p>Sticky: Zubehör (Retention). Paid: Gestaltung über Kooperationen.</p></div>
+  </div>
+  <div class="grid g2">
+    <div class="card sage"><span class="tag">Indirekte &amp; Daten-Netzwerkeffekte</span><p style="margin-top:.5rem">Mehr Nutzer*innen → attraktiver für Kliniken, Reha &amp; Influencer*innen und mehr Daten für bessere Personalisierung.</p></div>
+    <div class="card coral"><span class="tag" style="color:#b9603f">MDR-konform</span><p style="margin-top:.5rem">Gestaltung beeinträchtigt die medizinische Funktion nicht – sonst zertifizierungspflichtig nach Medical Device Regulation.</p></div>
+  </div>
+</section>
+
+<!-- 8 · FINANZEN -->
+<section class="slide" id="s-finance">
+  <div class="kicker">05 · Finanzen · Burn, Runway &amp; Break-Even</div>
+  <h2>Die Zahlen im Cockpit</h2>
+  <div class="split">
+    <div class="grid g3" style="margin-top:0">
+      <div class="stat"><div class="big">60k€</div><div class="lbl">Startkapital</div><div class="sub">20k Eigenleistung + 40k Investor*innen</div></div>
+      <div class="stat"><div class="big">~10</div><div class="lbl">Monate Runway</div><div class="sub">bei 5.400 € Burn/Monat ab M2</div></div>
+      <div class="stat"><div class="big">8–12</div><div class="lbl">Monate bis Break-Even</div><div class="sub">realistisches Zielfenster</div></div>
+    </div>
+    <div class="card" style="width:100%">
+      <span class="tag">Break-Even-Logik</span>
+      <table>
+        <tr><th>Hebel</th><th class="r">Bedarf / Monat</th></tr>
+        <tr><td>Gestaltung allein deckt Fixkosten</td><td class="r">43 Aufträge</td></tr>
+        <tr><td>Kapazität von 2 Personen</td><td class="r">max. 25 Aufträge</td></tr>
+        <tr><td><b>Zusätzlich nötig: Zubehör</b></td><td class="r"><b>~223 Verkäufe</b></td></tr>
+      </table>
+      <p class="note">Burn Rate Monat 1: 11.870,50 € (inkl. Einmalkosten) · ab Monat 2: 5.400 €</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · ODOO -->
+<section class="slide" id="s-odoo">
+  <div class="kicker">06 · Operative Umsetzung · Odoo in Action</div>
+  <h2>Kann dieses Unternehmen operieren? Ja.</h2>
+  <p class="lead">Unsere Prozesse sind in Odoo abgebildet – von der Anfrage bis zum Produktionsauftrag.</p>
+  <div class="grid g3">
+    <div class="card"><span class="tag">Kundenprozesse</span><h3>CRM</h3><div class="bar"></div><p>Anfragen erfassen, qualifizieren &amp; Kundendaten zentral speichern.</p></div>
+    <div class="card"><span class="tag">Angebote</span><h3>Sales</h3><div class="bar"></div><p>Automatisierte Angebots- &amp; Bestellverwaltung.</p></div>
+    <div class="card"><span class="tag">Fertigung</span><h3>Manufacturing</h3><div class="bar"></div><p>Produktionsaufträge direkt aus Bestellungen generieren.</p></div>
+    <div class="card"><span class="tag">Service</span><h3>Helpdesk</h3><div class="bar"></div><p>Servicefälle dokumentieren &amp; Feedback auswerten.</p></div>
+    <div class="card"><span class="tag">Produktanlage</span><h3>Inventory</h3><div class="bar"></div><p>Zubehör-Katalog &amp; Bestände für den Online-Shop.</p></div>
+    <div class="card"><span class="tag">Steuerung</span><h3>Reporting</h3><div class="bar"></div><p>Arbeitsaufwand messen – Grundlage für bessere Skalierung.</p></div>
+  </div>
+</section>
+
+<!-- 10 · WACHSTUM & FUNDING -->
+<section class="slide" id="s-growth">
+  <div class="kicker">07 · Wachstum &amp; Funding · Der Skalierungspfad</div>
+  <h2>Wachstum mit Verantwortung</h2>
+  <div class="grid g2">
+    <div class="card sage">
+      <span class="tag">Growth Strategy</span>
+      <ul class="clean" style="margin-top:.7rem">
+        <li><b>Sticky:</b> Zubehör als wiederkehrender Umsatz &amp; Markenbindung.</li>
+        <li><b>Paid:</b> Gestaltung über Sanitätshäuser, Reha &amp; Influencer*innen.</li>
+        <li>Kanäle: Social Media (TikTok/Instagram), OOH in Kliniken, Messen.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">Funding Logic</span>
+      <ul class="clean" style="margin-top:.7rem">
+        <li><b>Venture Capital</b> für schnelleres Wachstum …</li>
+        <li>… kombiniert mit <b>Eigenkapital</b> für Mitsprache &amp; Unabhängigkeit.</li>
+        <li>Start fokussiert in <b>Berlin-Brandenburg</b>, dann DACH.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Bewusste Wachstumsgrenzen: keine Kompromisse bei Sicherheit &amp; Qualität, Fokus auf nachhaltige Materialien, inklusive Preisgestaltung.</p>
+</section>
+
+<!-- 11 · REALITY CHECK -->
+<section class="slide" id="s-reality">
+  <div class="kicker">08 · ⚠ Reality Check · Die Kraft der Ehrlichkeit</div>
+  <h2>Kein Venture ist perfekt.</h2>
+  <div class="grid g4">
+    <div class="card"><span class="tag">☁ Unsicherheit</span><p style="margin-top:.5rem">Noch dünne Datenlage – v. a. bei realen Zubehör-Preisen.</p></div>
+    <div class="card"><span class="tag">◇ Annahme</span><p style="margin-top:.5rem">Es gibt genug Menschen, die Gehhilfen als Identitätsprodukt nutzen.</p></div>
+    <div class="card"><span class="tag">▲ Risiko</span><p style="margin-top:.5rem">Personalengpass: Gestaltung skaliert nicht ohne mehr Mitarbeiter*innen.</p></div>
+    <div class="card"><span class="tag">↻ Lernschritt</span><p style="margin-top:.5rem">Prozesse standardisieren &amp; Materialsicherheit laufend testen.</p></div>
+  </div>
+  <div class="card coral" style="margin-top:1.4rem">
+    <p class="lead" style="color:var(--ink)">Ehrlich benannt: Bei 75 Gestaltungen/Monat bräuchten wir ~6 Mitarbeiter*innen – Personalkosten stiegen von 3.600 € auf 10.800 €. Genau hier setzt unsere Skalierungsstrategie an.</p>
+  </div>
+</section>
+
+<!-- 12 · VISION & NEXT STEPS -->
+<section class="slide" id="s-vision">
+  <div class="kicker">09 · Vision · Der plausible Entwicklungspfad</div>
+  <h2>Wohin StilMittel geht</h2>
+  <div class="tl">
+    <div class="col">
+      <span class="pill">In 6 Monaten</span>
+      <ul class="clean" style="margin-top:.8rem">
+        <li>Markteintritt in der Fokusregion Berlin-Brandenburg</li>
+        <li>Erste zahlende Kund*innen über Reha- &amp; Sanitätshaus-Kooperationen</li>
+        <li>Aktive Community auf Social Media</li>
+      </ul>
+    </div>
+    <div class="col next">
+      <span class="pill coral">In ~2 Jahren</span>
+      <ul class="clean" style="margin-top:.8rem">
+        <li>Operative Gewinnschwelle (Break-Even) erreicht</li>
+        <li>Expansion in den DACH-Raum</li>
+        <li>StilMittel als Marke für entstigmatisierte Mobilität</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">Vision ≠ Fantasie. Vision = plausibler Entwicklungspfad.</p>
+</section>
+
+<!-- 13 · CLOSING -->
+<section class="slide" id="s-close" style="background:var(--ink);color:var(--cream);justify-content:center">
+  <div class="kicker" style="color:var(--coral)">The Ultimate Test</div>
+  <h1 style="color:var(--cream);max-width:20ch">Würdet ihr selbst in <span style="color:var(--sage)">StilMittel</span> investieren?</h1>
+  <p class="sub" style="color:rgba(255,252,249,.72);font-size:clamp(17px,1.8vw,24px);margin-top:1.4rem;max-width:54ch">
+    Ein reales Problem, eine logisch abgeleitete Lösung, validierte Erkenntnisse und Prozesse, die in Odoo schon laufen. Wir machen aus Hilfsmitteln etwas, das Würde und Selbstbestimmung zurückgibt.
+  </p>
+  <div class="meta" style="display:flex;gap:2.4rem;margin-top:2.4rem;font-size:14px;color:rgba(255,252,249,.6)">
+    <span class="logo" style="font-size:26px"><span class="a" style="color:var(--cream)">Stil</span><span class="stick" style="color:var(--coral)">|</span><span class="b" style="color:var(--sage)">Mittel</span></span>
+    <span style="align-self:center">Danke. — Fragen?</span>
+  </div>
+</section>
+
+</div>
+
+<div class="chrome">
+  <span class="brand logo"><span class="a">Stil</span><span class="stick dot">|</span><span class="b">Mittel</span></span>
+  <span><span id="cur">1</span> <span class="dot">/</span> <span id="tot">13</span></span>
+</div>
+<div class="hint" id="hint">← → blättern · F Vollbild · P drucken/PDF</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+let i=0;const tot=slides.length;
+document.getElementById('tot').textContent=tot;
+function show(n){
+  i=Math.max(0,Math.min(tot-1,n));
+  slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  document.getElementById('cur').textContent=i+1;
+  document.getElementById('bar').style.width=((i+1)/tot*100)+'%';
+}
+function next(){show(i+1)} function prev(){show(i-1)}
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}
+  else if(e.key==='Home')show(0);
+  else if(e.key==='End')show(tot-1);
+  else if(e.key.toLowerCase()==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  else if(e.key.toLowerCase()==='p'){window.print()}
+});
+// click/tap navigation (ignore links)
+document.getElementById('deck').addEventListener('click',e=>{
+  if(e.target.closest('a'))return;
+  const x=e.clientX/window.innerWidth;
+  x<0.25?prev():next();
+});
+let t;document.addEventListener('mousemove',()=>{const h=document.getElementById('hint');h.style.opacity=1;clearTimeout(t);t=setTimeout(()=>h.style.opacity=0,2000)});
+show(0);
+</script>
+</body>
+</html>
