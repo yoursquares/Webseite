@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q3-Roadmap Product · One-Click-Delivery OS</title>
+<style>
+:root{
+  --bg:#0e1320; --panel:#171d2e; --panel2:#1e2740; --line:#2a3450;
+  --txt:#e8ecf5; --muted:#92a0bd; --acc:#6ea8ff; --gold:#d8b15a;
+  --a:#34d399; --b:#fbbf24; --c:#f87171; --t:#7c8aa5;
+  /* Team-Farben */
+  --tim:#d8b15a; --zakaria:#6ea8ff; --soheil:#34d399; --paul:#fbbf24; --mariia:#c084fc;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:linear-gradient(180deg,#0b101b,#0e1320 240px);
+  color:var(--txt);
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--acc);text-decoration:none}
+header{
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#131a2b,#0e1320);
+  padding:26px 28px 22px;
+}
+.head-inner{max-width:1500px;margin:0 auto}
+.eyebrow{
+  font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--acc);display:flex;align-items:center;gap:10px;margin-bottom:12px;
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 10px var(--a)}
+h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.01em}
+h1 .gear{color:var(--gold)}
+.sub{color:var(--muted);margin-top:8px;max-width:820px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font:12px/1 var(--mono);color:var(--muted)}
+.meta-row b{color:var(--txt);font-weight:600}
+.wrap{max-width:1500px;margin:0 auto;padding:24px 28px 60px}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:24px}
+.kpi{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;position:relative;overflow:hidden;
+}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc);opacity:.7}
+.kpi .k-label{font:600 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kpi .k-val{font-size:30px;font-weight:700;margin-top:8px;letter-spacing:-.02em}
+.kpi .k-val small{font-size:14px;color:var(--muted);font-weight:500}
+.kpi .k-note{font-size:12px;color:var(--muted);margin-top:4px}
+
+.grid{display:grid;gap:18px}
+.cols-2{grid-template-columns:1.55fr 1fr}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;
+}
+.card h2{margin:0 0 4px;font-size:15px;font-weight:700;letter-spacing:.01em;display:flex;align-items:center;gap:9px}
+.card h2 .idx{font:700 11px/1 var(--mono);color:var(--acc);border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--panel2)}
+.card .card-sub{color:var(--muted);font-size:12px;margin:0 0 16px}
+.mb0{margin-bottom:0}
+
+/* Gantt */
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 14px;font:11px/1 var(--mono);color:var(--muted)}
+.legend .li{display:inline-flex;align-items:center;gap:6px}
+.legend .sw{width:11px;height:11px;border-radius:3px;display:inline-block}
+.gantt-scroll{overflow-x:auto}
+.gantt{width:100%;min-width:720px;display:block}
+.g-lane:hover{cursor:default}
+.dim{opacity:.16;transition:opacity .15s}
+.hot{opacity:1;transition:opacity .15s}
+
+/* Team load bars */
+.bar-row{display:grid;grid-template-columns:96px 1fr 42px;align-items:center;gap:12px;margin:11px 0}
+.bar-row .name{font-weight:600;display:flex;align-items:center;gap:8px}
+.bar-row .name .av{width:9px;height:9px;border-radius:50%}
+.track{height:22px;background:var(--panel2);border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;border-radius:5px 0 0 5px;display:block}
+.bar-row .num{font:700 13px/1 var(--mono);text-align:right;color:var(--muted)}
+.overload{color:var(--c)!important}
+
+/* Milestone table */
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{
+  text-align:left;font:600 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+  color:var(--muted);padding:0 10px 10px;border-bottom:1px solid var(--line);
+}
+tbody td{padding:12px 10px;border-bottom:1px solid rgba(42,52,80,.55);vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:rgba(110,168,255,.04)}
+.ms-title{font-weight:600}
+.ms-desc{color:var(--muted);font-size:11.5px;margin-top:2px}
+
+/* Pills / chips */
+.pill{
+  display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--mono);
+  padding:5px 9px;border-radius:20px;border:1px solid var(--line);background:var(--panel2);white-space:nowrap;
+}
+.pill .av{width:8px;height:8px;border-radius:50%}
+.chip{
+  display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  padding:4px 7px;border-radius:5px;
+}
+.chip.w1{background:rgba(52,211,153,.14);color:var(--a);border:1px solid rgba(52,211,153,.35)}
+.chip.w2{background:rgba(110,168,255,.14);color:var(--acc);border:1px solid rgba(110,168,255,.35)}
+.chip.w3{background:rgba(192,132,252,.14);color:var(--mariia);border:1px solid rgba(192,132,252,.35)}
+
+/* Wave cards */
+.waves{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:18px}
+.wave{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;position:relative}
+.wave::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;border-radius:12px 12px 0 0}
+.wave.w1::before{background:var(--a)} .wave.w2::before{background:var(--acc)} .wave.w3::before{background:var(--mariia)}
+.wave .w-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}
+.wave .w-name{font-weight:700;font-size:14px}
+.wave .w-wk{font:600 11px/1 var(--mono);color:var(--muted)}
+.wave .w-theme{color:var(--muted);font-size:12px;margin-bottom:12px}
+.wave ul{list-style:none;margin:0;padding:0}
+.wave li{padding:9px 0;border-top:1px solid rgba(42,52,80,.55);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.wave li .t{font-size:12.5px;line-height:1.35}
+
+/* Callouts */
+.callout{display:flex;gap:12px;padding:14px 16px;border-radius:10px;border:1px solid var(--line);margin-top:12px;background:var(--panel2)}
+.callout.risk{border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.07)}
+.callout.info{border-color:rgba(110,168,255,.4);background:rgba(110,168,255,.06)}
+.callout .ic{font-size:16px;line-height:1.4;flex:none}
+.callout .co-title{font-weight:700;font-size:13px;margin-bottom:2px}
+.callout .co-body{color:var(--muted);font-size:12.5px}
+.callout .co-body b{color:var(--txt)}
+
+/* Controls */
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;align-items:center}
+.controls .lbl{font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.fbtn{
+  font:600 12px/1 var(--mono);color:var(--muted);background:var(--panel);border:1px solid var(--line);
+  border-radius:20px;padding:8px 13px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.12s;
+}
+.fbtn .av{width:8px;height:8px;border-radius:50%}
+.fbtn:hover{border-color:var(--acc);color:var(--txt)}
+.fbtn.active{background:var(--panel2);color:var(--txt);border-color:var(--acc)}
+
+.section-label{
+  font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  margin:30px 0 14px;display:flex;align-items:center;gap:12px;
+}
+.section-label::after{content:"";flex:1;height:1px;background:var(--line)}
+
+footer{max-width:1500px;margin:0 auto;padding:20px 28px 40px;color:var(--t);font:11px/1.6 var(--mono);border-top:1px solid var(--line)}
+
+@media(max-width:1100px){
+  .kpis{grid-template-columns:repeat(3,1fr)}
+  .cols-2{grid-template-columns:1fr}
+  .waves{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .wrap,header{padding-left:16px;padding-right:16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-inner">
+    <div class="eyebrow"><span class="dot"></span>Roadmap-Planung · Q3 2026 · Team Product</div>
+    <h1><span class="gear">⚙</span> One-Click-Delivery OS — Q3-Roadmap</h1>
+    <p class="sub">100 % automatisierter Content, Performance-Marketing-Agent, One-Click-Landingpages &amp; WhatsApp-Vorqualifizierung. Sieben Milestones, in drei Wellen entlang der Abhängigkeiten geplant.</p>
+    <div class="meta-row">
+      <span>Owner (Ziel): <b>Tim</b></span>
+      <span>Team: <b>Paul · Mariia · Zakaria · Soheil · Tim</b></span>
+      <span>Zeitraum: <b>Q3 · 12 Wochen</b></span>
+      <span>Quelle: <b>ClickUp — Ziele / 2026 / Q3</b></span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- KPIs -->
+  <div class="kpis">
+    <div class="kpi"><div class="k-label">Milestones</div><div class="k-val">7</div><div class="k-note">unter „One-Click-Delivery OS"</div></div>
+    <div class="kpi"><div class="k-label">Team-Mitglieder</div><div class="k-val">5</div><div class="k-note">Paul · Mariia · Zakaria · Soheil · Tim</div></div>
+    <div class="kpi"><div class="k-label">Wellen</div><div class="k-val">3</div><div class="k-note">Fundament → Kern → Integration</div></div>
+    <div class="kpi"><div class="k-label">Zeithorizont</div><div class="k-val">12 <small>Wochen</small></div><div class="k-note">4 Wochen je Welle</div></div>
+    <div class="kpi" style="--acc:var(--c)"><div class="k-label">Auslastungs-Risiko</div><div class="k-val overload">Tim</div><div class="k-note">4 von 7 Milestones</div></div>
+  </div>
+
+  <!-- Filter -->
+  <div class="controls" id="controls">
+    <span class="lbl">Fokus auf Person</span>
+    <button class="fbtn active" data-owner="all">Alle</button>
+    <button class="fbtn" data-owner="tim"><span class="av" style="background:var(--tim)"></span>Tim</button>
+    <button class="fbtn" data-owner="zakaria"><span class="av" style="background:var(--zakaria)"></span>Zakaria</button>
+    <button class="fbtn" data-owner="soheil"><span class="av" style="background:var(--soheil)"></span>Soheil</button>
+    <button class="fbtn" data-owner="paul"><span class="av" style="background:var(--paul)"></span>Paul</button>
+    <button class="fbtn" data-owner="mariia"><span class="av" style="background:var(--mariia)"></span>Mariia</button>
+  </div>
+
+  <!-- Gantt + Load -->
+  <div class="grid cols-2">
+    <div class="card">
+      <h2><span class="idx">01</span> Timeline &amp; Abhängigkeiten</h2>
+      <p class="card-sub">Balken zeigen die geplante Umsetzungsspanne je Milestone; Farbe = verantwortliche Person. Wellen als Hintergrundbänder.</p>
+      <div class="legend">
+        <span class="li"><span class="sw" style="background:var(--tim)"></span>Tim</span>
+        <span class="li"><span class="sw" style="background:var(--zakaria)"></span>Zakaria</span>
+        <span class="li"><span class="sw" style="background:var(--soheil)"></span>Soheil</span>
+        <span class="li"><span class="sw" style="background:var(--paul)"></span>Paul</span>
+        <span class="li"><span class="sw" style="background:var(--mariia)"></span>Mariia</span>
+      </div>
+      <div class="gantt-scroll">
+        <svg class="gantt" id="gantt" viewBox="0 0 900 430" preserveAspectRatio="xMinYMin meet" aria-label="Gantt-Diagramm der Q3-Milestones"></svg>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="idx">02</span> Auslastung im Team</h2>
+      <p class="card-sub">Anzahl direkt verantworteter Milestones nach Vorschlag (inkl. WhatsApp-MVP → Mariia).</p>
+      <div id="load"></div>
+      <div class="callout risk">
+        <span class="ic">▲</span>
+        <div><div class="co-title">Tim ist überlastet</div><div class="co-body"><b>4 von 7</b> Milestones bei einer Person. WhatsApp-MVP ist bereits Mariia zugeordnet; Portal-Listings sollten an <b>Zakaria</b> oder <b>Paul</b> abgegeben werden.</div></div>
+      </div>
+      <div class="callout info">
+        <span class="ic">◆</span>
+        <div><div class="co-title">Mariia braucht eine Q3-Rolle</div><div class="co-body">Sie taucht aktuell in <b>keinem</b> Q3-Milestone als Assignee auf. Der WhatsApp-AI-MVP ist klar abgrenzbar und ein guter Einstieg.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Waves -->
+  <div class="section-label">Roadmap in drei Wellen</div>
+  <div class="waves">
+    <div class="wave w1">
+      <div class="w-head"><span class="w-name">Welle 1 · Fundament</span><span class="w-wk">W 1–4</span></div>
+      <div class="w-theme">Basis legen: Portal &amp; Asset-Pipeline, Team-Enablement</div>
+      <ul>
+        <li><span class="t">Grundstrukturen Kundenportal über OS<br><span class="ms-desc">blockiert Landingpages &amp; Listings</span></span><span class="pill"><span class="av" style="background:var(--tim)"></span>Tim</span></li>
+        <li><span class="t">yourcreatives als Single Source<br><span class="ms-desc">Asset-Basis für Kampagnen &amp; Videos</span></span><span class="pill"><span class="av" style="background:var(--soheil)"></span>Soheil</span></li>
+        <li><span class="t">Claude-Workshop für alle Mitarbeiter<br><span class="ms-desc">Enablement früh — alle AI-fähig</span></span><span class="pill"><span class="av" style="background:var(--tim)"></span>Tim +Paul</span></li>
+      </ul>
+    </div>
+    <div class="wave w2">
+      <div class="w-head"><span class="w-name">Welle 2 · Kern-Automatisierung</span><span class="w-wk">W 4–8</span></div>
+      <div class="w-theme">Die zentralen One-Click-Bausteine produktiv schalten</div>
+      <ul>
+        <li><span class="t">One-Click-Kampagnenlauncher &amp; PM-AI<br><span class="ms-desc">baut auf Creatives auf</span></span><span class="pill"><span class="av" style="background:var(--zakaria)"></span>Zakaria</span></li>
+        <li><span class="t">yourvideos produktiv im OS</span><span class="pill"><span class="av" style="background:var(--paul)"></span>Paul</span></li>
+        <li><span class="t">One-Click-Landingpages &amp; Portal-Listings<br><span class="ms-desc">nach Portal-Grundstruktur</span></span><span class="pill"><span class="av" style="background:var(--tim)"></span>Tim</span></li>
+        <li><span class="t">WhatsApp-AI-Vorqualifizierung MVP<br><span class="ms-desc">neu einplanen — entlastet Tim</span></span><span class="pill"><span class="av" style="background:var(--mariia)"></span>Mariia</span></li>
+      </ul>
+    </div>
+    <div class="wave w3">
+      <div class="w-head"><span class="w-name">Welle 3 · Integration</span><span class="w-wk">W 8–12</span></div>
+      <div class="w-theme">Bausteine end-to-end verzahnen &amp; Feinschliff</div>
+      <ul>
+        <li><span class="t">Launcher + Landingpages + WhatsApp end-to-end verzahnen</span><span class="pill">Zakaria · Tim · Mariia</span></li>
+        <li><span class="t">yourvideos + yourcreatives in eine Content-Pipeline zusammenführen</span><span class="pill">Paul · Soheil</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Milestone table -->
+  <div class="section-label">Alle Milestones im Detail</div>
+  <div class="card mb0">
+    <h2><span class="idx">03</span> Milestone-Register</h2>
+    <p class="card-sub">Sieben produktrelevante Q3-Ziele aus ClickUp, mit Verantwortung und Welle-Zuordnung.</p>
+    <table id="mstable">
+      <thead><tr><th style="width:44%">Milestone</th><th>Verantwortung</th><th>Welle</th><th>Status-Vorschlag</th></tr></thead>
+      <tbody id="mstbody"></tbody>
+    </table>
+  </div>
+
+  <!-- Adjacent -->
+  <div class="section-label">Angrenzend produktrelevant · aus anderen Zielen</div>
+  <div class="card mb0">
+    <h2><span class="idx">04</span> Tech-/Build-Charakter, andere Owner</h2>
+    <p class="card-sub">Nicht direkt im OS-Ziel, aber inhaltlich verwandt — für Abstimmung im Blick behalten.</p>
+    <table>
+      <thead><tr><th style="width:60%">Thema</th><th>Owner</th></tr></thead>
+      <tbody>
+        <tr><td class="ms-title">Portal-Landingpage mit Claude Design System</td><td><span class="pill">Oskar</span></td></tr>
+        <tr><td class="ms-title">LeadTable-Kundenportal-Rollout</td><td><span class="pill">Vitoria</span></td></tr>
+        <tr><td class="ms-title">Plattform-MVP / Pilot validieren</td><td><span class="pill">Patrick</span></td></tr>
+        <tr><td class="ms-title">Dashboards / Interface Layer MVP immowelt</td><td><span class="pill">Diego</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  Q3-Roadmap Product · One-Click-Delivery OS &nbsp;·&nbsp; Datenbasis: ClickUp „Ziele / 2026 / Q3" &nbsp;·&nbsp; Wellen &amp; Zuweisungen = Planungsvorschlag, in Abstimmung
+</footer>
+
+<script>
+/* ---- Daten ---- */
+const OWNER = {
+  tim:{name:"Tim",color:"var(--tim)"},
+  zakaria:{name:"Zakaria",color:"var(--zakaria)"},
+  soheil:{name:"Soheil",color:"var(--soheil)"},
+  paul:{name:"Paul",color:"var(--paul)"},
+  mariia:{name:"Mariia",color:"var(--mariia)"}
+};
+
+/* Milestones: start/end in Wochen (0–12), owner-keys für Filter */
+const MS = [
+  {id:"portal",  title:"Grundstrukturen Kundenportal 100 % über OS", desc:"Fundament — blockiert Landingpages & Portal-Listings", owner:["tim"],              wave:1, start:0, end:4, status:"Start sofort · kritischer Pfad"},
+  {id:"creativ", title:"yourcreatives als Single Source für Ad-Creation", desc:"100 % Ads über OS · Asset-Basis", owner:["soheil"],           wave:1, start:0, end:4, status:"Start sofort"},
+  {id:"workshop",title:"Claude-Workshop für alle Mitarbeiter", desc:"Enablement — alle AI-fähig", owner:["tim","paul"],       wave:1, start:1, end:4, status:"Enablement, parallel"},
+  {id:"launcher",title:"One-Click-Kampagnenlauncher & PM-AI täglich im Einsatz", desc:"baut auf yourcreatives auf", owner:["zakaria"],  wave:2, start:4, end:8, status:"Depends: yourcreatives"},
+  {id:"videos",  title:"yourvideos im OS produktiv geschaltet", desc:"", owner:["paul"],                   wave:2, start:4, end:8, status:"Depends: yourcreatives"},
+  {id:"landing", title:"One-Click-Landingpages & Portal-Listings live", desc:"nach Portal-Grundstruktur", owner:["tim"],  wave:2, start:5, end:8, status:"Depends: Portal · ggf. an Zakaria/Paul"},
+  {id:"whatsapp",title:"WhatsApp-AI-Vorqualifizierung (inhouse) MVP", desc:"neu für Mariia — entlastet Tim", owner:["mariia"], wave:2, start:4, end:8, status:"Umhängen Tim → Mariia"},
+  {id:"int1",    title:"End-to-end: Launcher + Landingpages + WhatsApp verzahnen", desc:"Integration", owner:["zakaria","tim","mariia"], wave:3, start:8, end:12, status:"Integration"},
+  {id:"int2",    title:"Content-Pipeline: yourvideos + yourcreatives zusammenführen", desc:"Integration", owner:["paul","soheil"], wave:3, start:8, end:12, status:"Integration"}
+];
+
+const cssvar = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+/* ---- Gantt ---- */
+const G = {w:900, padL:250, padR:16, top:56, rowH:34, weeks:12};
+function drawGantt(){
+  const svg = document.getElementById("gantt");
+  const plotW = G.w - G.padL - G.padR;
+  const wpx = plotW / G.weeks;
+  const rows = MS.length;
+  const H = G.top + rows*G.rowH + 20;
+  svg.setAttribute("viewBox", `0 0 ${G.w} ${H}`);
+  let s = "";
+
+  /* Wellen-Hintergrundbänder */
+  const waves = [
+    {w:1, a:0, b:4, col:"var(--a)",      lbl:"Welle 1 · Fundament"},
+    {w:2, a:4, b:8, col:"var(--acc)",    lbl:"Welle 2 · Kern"},
+    {w:3, a:8, b:12,col:"var(--mariia)", lbl:"Welle 3 · Integration"}
+  ];
+  waves.forEach(w=>{
+    const x = G.padL + w.a*wpx, ww = (w.b-w.a)*wpx;
+    s += `<rect x="${x}" y="${G.top-8}" width="${ww}" height="${rows*G.rowH+8}" fill="${w.col}" opacity="0.05"/>`;
+    s += `<text x="${x+8}" y="${G.top-16}" fill="${w.col}" opacity="0.9" font-family="var(--mono)" font-size="10" font-weight="700" letter-spacing="0.05em">${w.lbl}</text>`;
+  });
+
+  /* Wochenraster + Achse */
+  for(let i=0;i<=G.weeks;i++){
+    const x = G.padL + i*wpx;
+    s += `<line x1="${x}" y1="${G.top-8}" x2="${x}" y2="${G.top+rows*G.rowH}" stroke="var(--line)" stroke-width="1" opacity="${i%4===0?0.9:0.35}"/>`;
+    if(i<G.weeks) s += `<text x="${x+wpx/2}" y="${G.top+rows*G.rowH+16}" fill="var(--muted)" font-family="var(--mono)" font-size="9" text-anchor="middle">W${i+1}</text>`;
+  }
+
+  /* Balken */
+  MS.forEach((m,i)=>{
+    const y = G.top + i*G.rowH;
+    const by = y+6, bh = G.rowH-14;
+    const x = G.padL + m.start*wpx;
+    const ww = (m.end-m.start)*wpx - 4;
+    const col = OWNER[m.owner[0]].color;
+    const label = m.title.length>40 ? m.title.slice(0,38)+"…" : m.title;
+    s += `<g class="g-lane" data-owners="${m.owner.join(' ')}">`;
+    /* Zeilen-Label */
+    s += `<text x="${G.padL-12}" y="${y+G.rowH/2+3}" fill="var(--txt)" font-size="11" text-anchor="end">${escapeHtml(label)}</text>`;
+    /* Owner-Punkt */
+    s += `<circle cx="${G.padL-235}" cy="${y+G.rowH/2}" r="4" fill="${col}"/>`;
+    /* Balken */
+    s += `<rect x="${x+2}" y="${by}" width="${Math.max(ww,6)}" height="${bh}" rx="5" fill="${col}" opacity="0.9"><title>${escapeHtml(m.title)} · ${OWNER[m.owner[0]].name} · W${m.start+1}–${m.end}</title></rect>`;
+    /* Owner-Kürzel im Balken */
+    if(ww>60) s += `<text x="${x+10}" y="${by+bh/2+3.5}" fill="#0e1320" font-family="var(--mono)" font-size="9" font-weight="700">${m.owner.map(o=>OWNER[o].name).join(' · ')}</text>`;
+    s += `</g>`;
+  });
+
+  svg.innerHTML = s;
+}
+function escapeHtml(x){return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+/* ---- Team-Load ---- */
+function drawLoad(){
+  const counts = {};
+  Object.keys(OWNER).forEach(k=>counts[k]=0);
+  MS.forEach(m=>m.owner.forEach(o=>counts[o]++));
+  const max = Math.max(...Object.values(counts));
+  const order = Object.keys(OWNER).sort((a,b)=>counts[b]-counts[a]);
+  let h="";
+  order.forEach(k=>{
+    const c = counts[k], col = OWNER[k].color;
+    const over = k==="tim";
+    h += `<div class="bar-row" data-owner="${k}">
+      <span class="name"><span class="av" style="background:${col}"></span>${OWNER[k].name}</span>
+      <span class="track"><span class="fill" style="width:${(c/max*100)}%;background:${col}"></span></span>
+      <span class="num ${over?'overload':''}">${c}</span>
+    </div>`;
+  });
+  document.getElementById("load").innerHTML = h;
+}
+
+/* ---- Milestone-Tabelle (nur die 7 OS-Milestones, ohne Integration) ---- */
+function drawTable(){
+  const waveChip = w => `<span class="chip w${w}">Welle ${w}</span>`;
+  let h="";
+  MS.filter(m=>!m.id.startsWith("int")).forEach(m=>{
+    const pills = m.owner.map(o=>`<span class="pill"><span class="av" style="background:${OWNER[o].color}"></span>${OWNER[o].name}</span>`).join(" ");
+    h += `<tr data-owners="${m.owner.join(' ')}">
+      <td><div class="ms-title">${escapeHtml(m.title)}</div>${m.desc?`<div class="ms-desc">${escapeHtml(m.desc)}</div>`:""}</td>
+      <td>${pills}</td>
+      <td>${waveChip(m.wave)}</td>
+      <td><span class="ms-desc" style="margin:0">${escapeHtml(m.status)}</span></td>
+    </tr>`;
+  });
+  document.getElementById("mstbody").innerHTML = h;
+}
+
+/* ---- Filter ---- */
+function applyFilter(owner){
+  document.querySelectorAll("#gantt .g-lane").forEach(g=>{
+    const os = (g.getAttribute("data-owners")||"").split(" ");
+    g.classList.toggle("dim", owner!=="all" && !os.includes(owner));
+    g.classList.toggle("hot", owner==="all" || os.includes(owner));
+  });
+  document.querySelectorAll("#mstbody tr").forEach(tr=>{
+    const os = (tr.getAttribute("data-owners")||"").split(" ");
+    tr.style.opacity = (owner==="all"||os.includes(owner))?"1":"0.28";
+  });
+  document.querySelectorAll(".bar-row").forEach(r=>{
+    r.style.opacity = (owner==="all"||r.getAttribute("data-owner")===owner)?"1":"0.35";
+  });
+}
+document.getElementById("controls").addEventListener("click",e=>{
+  const b = e.target.closest(".fbtn"); if(!b) return;
+  document.querySelectorAll(".fbtn").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  applyFilter(b.getAttribute("data-owner"));
+});
+
+/* ---- Init ---- */
+drawGantt();
+drawLoad();
+drawTable();
+</script>
+</body>
+</html>
